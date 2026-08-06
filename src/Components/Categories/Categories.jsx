@@ -1,37 +1,46 @@
+import { useNavigate } from "react-router-dom";
 import styles from "./Categories.module.css";
 import CategoryCard from "../CategoryCard/CategoryCard";
 
 function Categories() {
+  const navigate = useNavigate();
+
   const categories = [
     {
       id: 1,
-      title: "Electronics",
+      title: "Smartphones",
+      value: "smartphones",
       icon: "📱",
     },
     {
       id: 2,
-      title: "Fashion",
-      icon: "👕",
+      title: "Laptops",
+      value: "laptops",
+      icon: "💻",
     },
     {
       id: 3,
-      title: "Books",
-      icon: "📚",
-    },
-    {
-      id: 4,
-      title: "Grocery",
-      icon: "🛒",
-    },
-    {
-      id: 5,
       title: "Beauty",
+      value: "beauty",
       icon: "💄",
     },
     {
+      id: 4,
+      title: "Furniture",
+      value: "furniture",
+      icon: "🪑",
+    },
+    {
+      id: 5,
+      title: "Groceries",
+      value: "groceries",
+      icon: "🛒",
+    },
+    {
       id: 6,
-      title: "Home",
-      icon: "🏠",
+      title: "Mens Shirts",
+      value: "mens-shirts",
+      icon: "👕",
     },
   ];
 
@@ -48,6 +57,9 @@ function Categories() {
             key={category.id}
             title={category.title}
             icon={category.icon}
+            onClick={() =>
+              navigate(`/products?category=${category.value}`)
+            }
           />
         ))}
       </div>

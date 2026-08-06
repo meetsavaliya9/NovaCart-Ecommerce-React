@@ -1,13 +1,13 @@
 import styles from "./Hero.module.css";
 import heroImage from "../../assets/Images/hero.png";
-import { FaFire } from "react-icons/fa";
+
 
 function Hero() {
   return (
     <section className={styles.hero}>
       <div className={styles.left}>
         <span className={styles.tag}>
-          <FaFire /> Best Deals Every Day 
+          🔥 Best Deals Every Day 
         </span> 
 
         <h1>

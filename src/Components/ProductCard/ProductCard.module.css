@@ -1,8 +1,9 @@
 /* ===========================
    Product Card
 =========================== */
-
 .card {
+  position: relative;
+
   background: #ffffff;
 
   border-radius: 16px;
@@ -119,4 +120,43 @@
 
 .cartBtn:hover {
   background: #1d4ed8;
+}
+.link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+.wishlistBtn {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+
+  color: crimson;
+
+  font-size: 20px;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+
+  z-index: 999;
+
+  transition: all .3s ease;
+}
+
+.wishlistBtn:hover {
+  transform: scale(1.1);
 }

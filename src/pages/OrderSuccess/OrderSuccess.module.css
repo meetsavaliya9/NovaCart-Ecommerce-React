@@ -1,0 +1,96 @@
+.success {
+  min-height: 90vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #f5f7fb;
+
+  padding: 20px;
+}
+
+.card {
+  background: white;
+
+  width: 100%;
+  max-width: 550px;
+
+  padding: 50px 40px;
+
+  border-radius: 20px;
+
+  text-align: center;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+.icon {
+  font-size: 90px;
+
+  color: #16a34a;
+
+  margin-bottom: 20px;
+}
+
+.card h1 {
+  color: #1f2937;
+
+  margin-bottom: 15px;
+}
+
+.card p {
+  color: #6b7280;
+
+  line-height: 1.8;
+}
+
+.orderId {
+  margin: 25px 0;
+
+  font-size: 26px;
+
+  font-weight: bold;
+
+  color: #2563eb;
+}
+
+.shopBtn {
+  display: inline-block;
+
+  margin-top: 25px;
+
+  text-decoration: none;
+
+  background: #2563eb;
+
+  color: white;
+
+  padding: 15px 28px;
+
+  border-radius: 10px;
+
+  font-weight: 600;
+
+  transition: .3s;
+}
+
+.shopBtn:hover {
+  background: #1d4ed8;
+}
+
+@media (max-width:768px){
+
+  .card{
+    padding:35px 20px;
+  }
+
+  .icon{
+    font-size:70px;
+  }
+
+  .card h1{
+    font-size:28px;
+  }
+
+}
