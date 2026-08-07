@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import ProductCard from "../ProductCard/ProductCard";
 import SkeletonCard from "../Skeleton/SkeletonCard";
+
 import styles from "./FeaturedProducts.module.css";
 
 function FeaturedProducts() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchProducts() {
@@ -20,10 +25,9 @@ function FeaturedProducts() {
 
         const data = await response.json();
 
-        // Home page par sirf 8 featured products
         setProducts(data.products.slice(0, 8));
       } catch (error) {
-        console.error("Error fetching products:", error);
+        console.error(error);
       } finally {
         setLoading(false);
       }
@@ -32,37 +36,49 @@ function FeaturedProducts() {
     fetchProducts();
   }, []);
 
-  if (loading) {
-    return (
-      <section className={styles.products}>
+  return (
+    <section className={styles.products}>
+      <div className={styles.heading}>
         <h2>Featured Products</h2>
 
+        <p>
+          Explore our hand-picked collection of trending products loved by
+          thousands of customers.
+        </p>
+      </div>
+
+      {loading ? (
         <div className={styles.grid}>
           {Array.from({ length: 8 }).map((_, index) => (
             <SkeletonCard key={index} />
           ))}
         </div>
-      </section>
-    );
-  }
+      ) : (
+        <>
+          <div className={styles.grid}>
+            {products.map((product) => (
+              <ProductCard
+                key={product.id}
+                id={product.id}
+                product={product}
+                image={product.thumbnail}
+                title={product.title}
+                price={product.price}
+                rating={product.rating}
+              />
+            ))}
+          </div>
 
-  return (
-    <section className={styles.products}>
-      <h2>Featured Products</h2>
-
-      <div className={styles.grid}>
-        {products.map((product) => (
-          <ProductCard
-            key={product.id}
-            id={product.id}
-            product={product}
-            image={product.thumbnail}
-            title={product.title}
-            price={product.price}
-            rating={product.rating}
-          />
-        ))}
-      </div>
+          <div className={styles.buttonWrapper}>
+            <button
+              className={styles.viewAllBtn}
+              onClick={() => navigate("/products")}
+            >
+              View All Products
+            </button>
+          </div>
+        </>
+      )}
     </section>
   );
 }

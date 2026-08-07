@@ -45,11 +45,10 @@ function Categories() {
   ];
 
   return (
-    <section className={styles.categories}>
-      <div className={styles.heading}>
-        <h2>Shop by Categories</h2>
-        <p>Explore our most popular product categories.</p>
-      </div>
+    <section id="categories" className={styles.categories}>
+      <h2>Shop by Categories</h2>
+
+      <p>Explore our most popular product categories.</p>
 
       <div className={styles.grid}>
         {categories.map((category) => (
@@ -57,9 +56,7 @@ function Categories() {
             key={category.id}
             title={category.title}
             icon={category.icon}
-            onClick={() =>
-              navigate(`/products?category=${category.value}`)
-            }
+            onClick={() => navigate(`/products?category=${category.value}`)}
           />
         ))}
       </div>

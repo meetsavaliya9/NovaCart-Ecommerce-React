@@ -4,6 +4,8 @@ import ProductCard from "../../Components/ProductCard/ProductCard";
 import styles from "./Products.module.css";
 import { HiOutlineEmojiSad } from "react-icons/hi";
 import SkeletonCard from "../../Components/Skeleton/SkeletonCard";
+import { FaSearch } from "react-icons/fa";
+import { FaRedo } from "react-icons/fa";
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -52,6 +54,13 @@ function Products() {
       setSelectedCategory("All");
     }
   }, [searchParams]);
+
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [selectedCategory]);
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch = product.title
@@ -112,12 +121,20 @@ function Products() {
         <p>Browse all our latest products.</p>
 
         <p className={styles.productCount}>
-          Showing {sortedProducts.length} Products
+          Showing {sortedProducts.length} of {products.length} Products
         </p>
+
+        {search && (
+          <p className={styles.searchResult}>
+            Showing results for <strong>"{search}"</strong>
+          </p>
+        )}
 
         <div className={styles.filters}>
           {/* Search */}
-          <div className={styles.topBar}>
+          <div className={styles.searchWrapper}>
+            <FaSearch className={styles.searchIcon} />
+
             <input
               type="text"
               placeholder="Search products..."
@@ -179,11 +196,11 @@ function Products() {
               setSearch("");
               setSelectedCategory("All");
               setSortBy("default");
-
               navigate("/products");
             }}
           >
-            Reset Filters
+            <FaRedo />
+            <span>Reset Filters</span>
           </button>
         </div>
 
@@ -202,10 +219,26 @@ function Products() {
               />
             ))
           ) : (
-            <p className={styles.noProducts}>
-              <HiOutlineEmojiSad />
-              &nbsp;No products found. Try another search.
-            </p>
+            <div className={styles.noProducts}>
+              <HiOutlineEmojiSad className={styles.noIcon} />
+
+              <h2>No Products Found</h2>
+
+              <p>Try changing your search or category.</p>
+
+              <button
+                className={styles.resetBtn}
+                onClick={() => {
+                  setSearch("");
+                  setSelectedCategory("All");
+                  setSortBy("default");
+                  navigate("/products");
+                }}
+              >
+                <FaRedo />
+                <span>Reset Filters</span>
+              </button>
+            </div>
           )}
         </div>
       </div>

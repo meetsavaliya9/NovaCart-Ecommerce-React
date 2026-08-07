@@ -94,6 +94,28 @@
 
   transition: all 0.3s ease;
 }
+.searchWrapper{
+position:relative;
+
+max-width:420px;
+}
+
+.searchIcon{
+
+position:absolute;
+
+left:16px;
+top:50%;
+
+transform:translateY(-50%);
+
+color:#9ca3af;
+}
+
+.searchInput{
+
+padding-left:45px;
+}
 
 .searchInput:focus {
   border-color: #2563eb;
@@ -294,4 +316,61 @@
   .sortContainer {
     justify-content: flex-start;
   }
+}
+
+.searchWrapper {
+  position: relative;
+  max-width: 420px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+.searchInput {
+  padding-left: 45px;
+}
+
+.searchResult {
+  margin-top: -20px;
+  margin-bottom: 20px;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.resetBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.noProducts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.noIcon {
+  font-size: 70px;
+  color: #9ca3af;
+}
+
+.noProducts h2 {
+  color: #1f2937;
+  margin: 0;
+}
+
+.noProducts p {
+  color: #6b7280;
+  margin-bottom: 20px;
 }

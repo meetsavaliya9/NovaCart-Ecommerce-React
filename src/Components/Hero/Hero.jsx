@@ -1,14 +1,23 @@
 import styles from "./Hero.module.css";
 import heroImage from "../../assets/Images/hero.png";
-
+import { useNavigate } from "react-router-dom";
 
 function Hero() {
+  const navigate = useNavigate();
+  const handleExplore = () => {
+    const section = document.getElementById("categories");
+
+    if (section) {
+      section.scrollIntoView({
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
     <section className={styles.hero}>
       <div className={styles.left}>
-        <span className={styles.tag}>
-          🔥 Best Deals Every Day 
-        </span> 
+        <span className={styles.tag}>🔥 Best Deals Every Day</span>
 
         <h1>
           Shop Smarter,
@@ -22,18 +31,24 @@ function Hero() {
         </p>
 
         <div className={styles.buttons}>
-          <button className={styles.shopBtn}>Shop Now</button>
+          <button
+            className={styles.shopBtn}
+            onClick={() => navigate("/products")}
+          >
+            Shop Now
+          </button>
 
-          <button className={styles.exploreBtn}>Explore</button>
+          <button className={styles.exploreBtn} onClick={handleExplore}>
+            Explore
+          </button>
         </div>
       </div>
 
       <div className={styles.right}>
-        <img src={heroImage} />
+        <img src={heroImage} alt="NovaCart Hero Banner" />
       </div>
     </section>
   );
 }
 
 export default Hero;
-

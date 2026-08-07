@@ -1,55 +1,61 @@
-/* ===========================
+/* ==========================
    Navbar
-=========================== */
+========================== */
 
 .navbar {
   width: 100%;
   height: 80px;
 
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
 
-  padding: 0 60px;
+  padding: 0 50px;
 
   background: #ffffff;
 
-  position: sticky;
-  top: 0;
-
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-
-  z-index: 1000;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, .08);
 }
 
-/* ===========================
+/* ==========================
    Logo
-=========================== */
+========================== */
 
 .logo a {
   text-decoration: none;
+
   color: #2563eb;
 
   font-size: 2rem;
   font-weight: 700;
-  letter-spacing: 1px;
 
-  transition: 0.3s ease;
+  letter-spacing: .5px;
+
+  transition: .3s;
 }
 
 .logo a:hover {
   color: #1d4ed8;
 }
 
-/* ===========================
-   Navigation Links
-=========================== */
+/* ==========================
+   Navigation
+========================== */
 
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 2rem;
 
+  gap: 35px;
+
+  list-style: none;
+}
+
+.navLinks li {
   list-style: none;
 }
 
@@ -57,15 +63,18 @@
   position: relative;
 
   text-decoration: none;
-  color: #333;
+
+  color: #374151;
 
   font-size: 1rem;
   font-weight: 500;
 
-  transition: color 0.3s ease;
+  transition: .3s;
 }
 
-/* Animated Underline */
+.navLinks a:hover {
+  color: #2563eb;
+}
 
 .navLinks a::after {
   content: "";
@@ -73,25 +82,23 @@
   position: absolute;
 
   left: 0;
-  bottom: -6px;
+  bottom: -8px;
 
-  width: 0;
+  width: 0%;
   height: 2px;
 
   background: #2563eb;
 
-  transition: width 0.3s ease;
-}
-
-.navLinks a:hover {
-  color: #2563eb;
+  transition: .3s;
 }
 
 .navLinks a:hover::after {
   width: 100%;
 }
 
-/* Active Link */
+/* ==========================
+   Active Link
+========================== */
 
 .active {
   color: #2563eb !important;
@@ -102,30 +109,43 @@
   width: 100%;
 }
 
-/* ===========================
+/* ==========================
    Right Side
-=========================== */
+========================== */
 
 .actions {
   display: flex;
   align-items: center;
 
-  gap: 1.5rem;
+  gap: 25px;
 
+  list-style: none;
+}
+
+.actions li {
   list-style: none;
 }
 
 .actions a {
   position: relative;
 
+  display: flex;
+  align-items: center;
+
+  gap: 7px;
+
   text-decoration: none;
 
-  color: #333;
+  color: #374151;
 
   font-size: 1rem;
   font-weight: 500;
 
-  transition: color 0.3s ease;
+  transition: .3s;
+}
+
+.actions a:hover {
+  color: #2563eb;
 }
 
 .actions a::after {
@@ -134,32 +154,24 @@
   position: absolute;
 
   left: 0;
-  bottom: -6px;
+  bottom: -8px;
 
   width: 0;
   height: 2px;
 
   background: #2563eb;
 
-  transition: width 0.3s ease;
-}
-
-.actions a:hover {
-  color: #2563eb;
+  transition: .3s;
 }
 
 .actions a:hover::after {
   width: 100%;
 }
-
-/* ===========================
+/* ==========================
    Cart Badge
-=========================== */
+========================== */
 
 .cartBadge {
-  background: #ef4444;
-  color: white;
-
   min-width: 20px;
   height: 20px;
 
@@ -167,16 +179,293 @@
   justify-content: center;
   align-items: center;
 
+  margin-left: auto;
+
+  padding: 0 6px;
+
   border-radius: 50%;
+
+  background: #ef4444;
+  color: white;
 
   font-size: 12px;
   font-weight: 600;
 
-  padding: 0 6px;
-
-  transition: transform 0.3s ease;
+  transition: .3s;
 }
 
 .cartBadge:hover {
-  transform: scale(1.1);
+  transform: scale(1.08);
+}
+
+/* ==========================
+   Menu Icon
+========================== */
+
+.menuIcon {
+  display: none;
+
+  width: 44px;
+  height: 44px;
+
+  justify-content: center;
+  align-items: center;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+
+  color: #2563eb;
+  font-size: 26px;
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.menuIcon:hover {
+  background: #eff6ff;
+}
+
+/* ==========================
+   Mobile Drawer
+========================== */
+
+.mobileMenu {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 300px;
+  max-width: 85%;
+
+  height: 100vh;
+
+  background: white;
+
+  box-shadow: 8px 0 30px rgba(0,0,0,.15);
+
+  transform: translateX(-100%);
+  transition: transform .35s ease;
+
+  z-index: 1001;
+
+  padding: 25px;
+
+  overflow-y: auto;
+}
+
+.showMenu {
+  transform: translateX(0);
+}
+
+/* ==========================
+   Mobile Logo
+========================== */
+
+.mobileLogo {
+  margin: 50px 0 30px;
+
+  font-size: 1.8rem;
+  font-weight: 700;
+
+  color: #2563eb;
+}
+
+/* ==========================
+   Close Button
+========================== */
+
+.closeBtn {
+  position: absolute;
+
+  top: 18px;
+  right: 18px;
+
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+
+  font-size: 24px;
+
+  cursor: pointer;
+
+  transition: .3s;
+}
+
+.closeBtn:hover {
+  background: #eff6ff;
+}
+
+/* ==========================
+   Mobile Links
+========================== */
+
+.mobileLinks {
+  list-style: none;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+.mobileLinks li {
+  width: 100%;
+}
+
+.mobileLinks hr {
+  margin: 15px 0;
+
+  border: none;
+  border-top: 1px solid #e5e7eb;
+}
+
+.mobileLinks a {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px 16px;
+
+  text-decoration: none;
+
+  color: #374151;
+
+  border-radius: 10px;
+
+  transition: .3s;
+}
+
+.mobileLinks a:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.mobileLinks .active {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+/* ==========================
+   Overlay
+========================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0,0,0,.45);
+
+  backdrop-filter: blur(2px);
+
+  z-index: 900;
+}
+
+/* ==========================
+   Tablet Responsive
+========================== */
+
+@media (max-width: 1024px) {
+
+  .navbar {
+    padding: 0 25px;
+  }
+
+  .logo a {
+    font-size: 1.8rem;
+  }
+
+  .navLinks {
+    gap: 20px;
+  }
+
+  .actions {
+    gap: 18px;
+  }
+
+  .actions a span {
+    display: none;
+  }
+}
+
+/* ==========================
+   Mobile Responsive
+========================== */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    height: 70px;
+    padding: 0 20px;
+  }
+
+  .logo a {
+    font-size: 1.6rem;
+  }
+
+  /* Hide Desktop Navigation */
+  .navLinks,
+  .actions {
+    display: none;
+  }
+
+  /* Show Hamburger */
+  .menuIcon {
+    display: flex;
+  }
+
+  .mobileMenu {
+    display: block;
+  }
+
+  .closeBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+/* ==========================
+   Small Mobile
+========================== */
+
+@media (max-width: 480px) {
+
+  .navbar {
+    padding: 0 15px;
+  }
+
+  .logo a {
+    font-size: 1.4rem;
+  }
+
+  .mobileMenu {
+    width: 85%;
+    max-width: 320px;
+  }
+
+  .mobileLogo {
+    font-size: 1.6rem;
+  }
+
+  .mobileLinks a {
+    font-size: .95rem;
+    padding: 13px 14px;
+  }
+
+  .cartBadge {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
 }
